@@ -5,6 +5,7 @@
 
 
 
+<hr>
 
 ### ✔️ 대표 이미지 슬라이드  
 
@@ -72,6 +73,7 @@ function dotSlide(value) {
 
 
 
+<hr>
 
 ### ✔️ 네비게이션 바 
 
@@ -168,6 +170,9 @@ document.addEventListener("DOMContentLoaded", function() {
 
 ### 📷 View
 
+<hr>
+
+
 ### ✔️ 선물 선택
 
 * 이 네비게이션 바는 스크롤 위치에 상관없이 화면 상단에 고정
@@ -247,5 +252,5 @@ $(function() {
 
 ### 📷 View
 
-
+<hr>
 
