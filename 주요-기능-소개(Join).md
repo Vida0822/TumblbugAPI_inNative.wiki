@@ -385,6 +385,10 @@ $(function(){
 
 
 
+
+</div>
+</details>
+
 ### 📷 View
 
 
