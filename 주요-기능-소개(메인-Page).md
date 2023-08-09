@@ -183,7 +183,9 @@ public int SumByProCd(Connection conn, String pro_cd) throws SQLException {
 <summary>Image</summary>
 <div markdown="1">
 
-### 
+</div>
+</details> 
+
 
 <details>
 <summary>main.jsp</summary>
