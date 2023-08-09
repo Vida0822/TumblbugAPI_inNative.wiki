@@ -604,7 +604,9 @@ public ArrayList<Project> selectList(Connection conn, int searchCondition, Strin
 <summary>Image</summary>
 <div markdown="1">
 
-### 
+</div>
+</details> 
+
 
 <details>
 <summary>search.jsp</summary>
