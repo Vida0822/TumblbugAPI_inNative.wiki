@@ -635,6 +635,119 @@ public boolean checkImageType(File file) {
 
 <hr>
 
+### ✔️ 팔로우  
+
+### 💻 code
+
+<details>
+<summary>FollowAjaxHandler.java</summary>
+<div markdown="1">
+
+ ```java
+@Override
+public String process(HttpServletRequest req, HttpServletResponse res) throws Exception {
+
+    Member member = (Member)req.getSession().getAttribute("authUser");
+	String pname = req.getParameter("pname");
+	String following = req.getParameter("param");
+		
+	try {
+		// { "result":1  }   { "result":0  }
+		String updateNameJson = followService.followUpdate(pname,following, member.getM_cd());
+		
+		return updateNameJson;
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+	return null;
+} // process
+ ```
+
+</div>
+</details> 
+
+<details>
+<summary>FollowService.java</summary>
+<div markdown="1">
+
+ ```java
+public String followUpdate(String pname, String following, String follower) {
+	Connection conn = null;
+	try {
+		conn = ConnectionProvider.getConnection();
+		conn.setAutoCommit(false);
+		String updateJson = followDao.followModify(conn, pname, following, follower);
+		conn.commit();
+			
+		return updateJson;
+	} catch (SQLException e) {
+		JdbcUtil.rollback(conn);
+		throw new RuntimeException(e);
+	} catch (NamingException e) {
+		JdbcUtil.rollback(conn);
+		e.printStackTrace();
+	} finally {
+		JdbcUtil.close(conn);
+	}		
+	return null;
+} // addFollow
+ ```
+
+</div>
+</details> 
+
+<details>
+<summary>FollowDAO.java</summary>
+<div markdown="1">
+
+ ```java
+public String followModify(Connection conn, String pname, String following, String follower) throws SQLException {
+
+    String jsonResult = null;
+	int rowCount = 0;
+		
+	if ( pname.equals("1") ) {
+		try(PreparedStatement pstmt = conn.prepareStatement("INSERT INTO follow VALUES ('FLW' || SEQ_FOLLOW.NEXTVAL, ?, ?)")) {
+			pstmt.setString(1, following);
+			pstmt.setString(2, follower);
+				
+			rowCount = pstmt.executeUpdate();
+				
+			jsonResult = String.format("{ \"result\":%d }", rowCount);
+			System.out.println("jsonResult" + jsonResult);
+				
+			return jsonResult;
+		} // add	
+	} else if ( pname.equals("2") ) {
+		try(PreparedStatement pstmt = conn.prepareStatement("DELETE follow WHERE f_following = ? AND f_follower = ?")) {
+			pstmt.setString(1, following);
+			pstmt.setString(2, follower);
+				
+			rowCount = pstmt.executeUpdate();
+				
+			jsonResult = String.format("{ \"result\":%d }", rowCount);
+	        System.out.println("jsonResult" + jsonResult);				
+	        return jsonResult;
+		}
+	} // delete		
+	return null;
+} // followModify
+ ```
+
+</div>
+</details> 
+
+
+
+### 📷 View
+
+
+
+</div>
+</details> 
+
+<hr>
+
 
 
 
