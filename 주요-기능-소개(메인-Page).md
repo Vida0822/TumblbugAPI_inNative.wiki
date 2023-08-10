@@ -328,7 +328,8 @@ $(".gmtBcV").on("click", function() {
 
 
 
-<br><br>
+<br>
+
 
 
 # 📌 검색 페이지
