@@ -78,8 +78,6 @@ public Member login(String email, String password) {
 <details>
 <summary>MemberDAO.java</summary>
 <div markdown="1">
-</div>
-</details> 
 
 ```java
 public Member selectById(Connection conn, String email) throws SQLException {
@@ -119,6 +117,8 @@ public Member selectById(Connection conn, String email) throws SQLException {
 	}
 }//selectById
 ```
+</div>
+</details> 
 
 
 
