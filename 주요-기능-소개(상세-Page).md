@@ -593,8 +593,6 @@ public ArrayList<ItemSet> selectByGiftCd(Connection conn,String gift_cd) throws 
 <hr>
 
 
-<br>
-
 ### ✔️ 대표 이미지 슬라이드  
 
 * c:forEach 문으로 서버에서 전달받은 프로젝트의 대표이미지를 반복문으로 출력 후 display 속성을 none 줌 
