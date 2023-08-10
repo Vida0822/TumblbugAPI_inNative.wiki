@@ -193,51 +193,300 @@ throws Exception {
 ### 💻 code
 
 <details>
-<summary>MemberController.java</summary>
+<summary>profileForm.jsp</summary>
 <div markdown="1">
-</div>
-</details> 
-<details>
-<summary>MemberServiceImpl.java</summary>
-<div markdown="1">
-</div>
-</details> 
-<details>
-<summary>memberMapper.xml</summary>
-<div markdown="1">
+
+```jsp
+<script type="text/javascript">
+$(function() {
+    
+	$(".idusBtn").on("click", function () {
+		var params = "pname=4&param=" + $("input[name=idus_url]").val();
+	
+        $.ajax({
+		       	url: "/tumblbug/settings/settingsProfileSave.ajax" , 
+		      	dataType: "json",
+		       	data: params,
+		       	type: "GET",
+		       	cache: false,
+		       	success: function ( data, textStatus, jqXHR ){
+			       		var value = $("input[name=idus_url]").val();
+			       		$(".idus").html( value );
+			       		$("p.idus").removeClass("CommonStyled__Empty-bpcmiq-2 hvbYIg");
+						             		
+			      		if ( !value ) {
+			       			$(".idus").html( "등록된 아이디어스 주소가 없습니다." );
+			      			$("p.idus").addClass("CommonStyled__Empty-bpcmiq-2 hvbYIg");
+						}					             		
+			      		$(".idus").show();
+						$("#idus").show();
+						$("#idus2").hide();
+						$("#idus3").hide();
+						$("#idus4").hide();	
+				},
+				error:function ( request, status, error ) {   
+                    alert("code:"+request.status+"\n"+"message:"                                                       	  +request.responseText+"\n"+"error:"+error);
+				}
+			});
+		});
+	});
+</script>
+```
+
 </div>
 </details> 
 
+<details>
+<summary>SettingsProfileModifyHandler.java</summary>
+<div markdown="1">
+
+ ```java
+@Override
+public String process(HttpServletRequest req, HttpServletResponse res) throws Exception {
+	Member member = (Member)req.getSession().getAttribute("authUser");
+		
+	String pname = req.getParameter("pname");
+	String parameter = req.getParameter("param");
+		
+	String currentPW = null;
+	String password = null;
+	String confimePW = null;
+	if ( pname.equals("8") ) {
+		currentPW = req.getParameter("currentPW");
+		password = req.getParameter("m_pw");
+		confimePW = req.getParameter("confirmM_pw");
+	}	
+	Map<String, Boolean> errors = new HashMap<>();
+	req.setAttribute("errors", errors);
+		
+	try {
+		// { "result":1  }
+		// { "result":0  }
+		String updateNameJson = null;
+		if ( pname.equals("8") ) {
+			updateNameJson = service.ChangePassword(pname, member.getM_password(), currentPW, password, confimePW, member.getM_email());
+		} else {
+			updateNameJson = service.updateProfile(pname, parameter,member.getM_email());		 }			
+		return updateNameJson;
+	} catch (CurrentPasswordNotMatchedException e) {
+		errors.put("currentPasswordNotMatched", Boolean.TRUE);
+	} catch (UpdatePasswordNotMatchedException e) {
+		errors.put("updatePasswordNotMatched", Boolean.TRUE);
+	}		
+	return null;
+}
+ ```
+
+</div>
+</details> 
+
+<details>
+<summary>ModifyProfileService.java</summary>
+<div markdown="1">
+
+```java
+public String updateProfile(String pname, String parameter, String email) {
+		
+    Connection conn = null;
+	try {
+		conn = ConnectionProvider.getConnection();
+		conn.setAutoCommit(false);
+
+		String updateJson = memberDao.modifyProfile(conn, pname, parameter, email);				conn.commit();
+			
+		return updateJson;
+	} catch (SQLException e) {
+		JdbcUtil.rollback(conn);
+		throw new RuntimeException(e);
+	} catch (NamingException e) {
+		JdbcUtil.rollback(conn);
+		e.printStackTrace();
+	} finally {
+		JdbcUtil.close(conn);
+	}
+	return null;
+}
+	
+public String ChangePassword(String pname, String originalPW, String currentPW, String password, String confirmPW, String email) {
+	Connection conn = null;
+	try {
+		conn = ConnectionProvider.getConnection();
+		conn.setAutoCommit(false);
+
+        if ( !originalPW.equals(currentPW) ) {
+			JdbcUtil.rollback(conn);
+			throw new CurrentPasswordNotMatchedException();			
+		}
+		if ( !password.equals(confirmPW) ) {
+			JdbcUtil.rollback(conn);
+			throw new UpdatePasswordNotMatchedException();
+		}
+			
+		String updateJson = memberDao.modifyProfile(conn, pname, password, email);		
+		conn.commit();
+			
+		return updateJson;
+	} catch (SQLException e) {
+		JdbcUtil.rollback(conn);
+		throw new RuntimeException(e);
+	} catch (NamingException e) {
+		JdbcUtil.rollback(conn);
+		e.printStackTrace();
+	} finally {
+		JdbcUtil.close(conn);
+	}		
+	return null;
+}
+```
+
+</div>
+</details> 
+
+<details>
+<summary>MemberDAO.java</summary>
+<div markdown="1">
+
+```java
+// update (계정 정보 수정) 	
+public String modifyProfile(Connection conn, String pname, String parameter, String email) throws SQLException {
+
+    String jsonResult = null;
+	int rowCount = 0;
+		
+	String pnameReal = "";
+	switch ( Integer.parseInt(pname) ) {
+	case 1:
+		pnameReal = "m_name";
+		break;
+	case 2:
+		pnameReal = "m_url";
+		break;
+	case 3:
+		pnameReal = "m_intro";
+		break;
+	case 4:
+		pnameReal = "idus_url";
+		break;
+	case 5:
+		pnameReal = "web_url";
+		break;
+	case 6:
+		pnameReal = "m_privacy";
+		break;
+	case 7:
+		pnameReal = "m_email";
+		break;
+	case 8:
+		pnameReal = "m_password";
+		break;
+	case 9:
+		pnameReal = "m_tel";
+		break;
+	case 10:
+		pnameReal = "m_message";
+		break;
+	case 11:
+		pnameReal = "m_up";
+		break;
+	case 12:
+		pnameReal = "m_pro";
+		break;
+	case 13:
+		pnameReal = "m_liked";
+		break;
+	case 14:
+		pnameReal = "m_follow";
+		break;
+	case 15:
+		pnameReal = "m_mk";
+		break;
+	}	
+	try(PreparedStatement pstmt = conn.prepareStatement("UPDATE member SET " + pnameReal + " = ? WHERE m_email = ? ")) {
+		pstmt.setString(1, parameter);
+		pstmt.setString(2, email);
+						
+		rowCount = pstmt.executeUpdate();
+			
+		jsonResult = String.format("{ \"result\":%d }", rowCount);
+        System.out.println("jsonResult" + jsonResult);
+			
+        return jsonResult;
+	}
+} // modifyProfile
+```
+
+</div>
+</details>
 
 
 
 ### 📷 View
+
+
 
 </div>
 </details> 
 
 <hr>
 
-
-### ✔️ 계정정보 편집 
+### ✔️ 편집창 띄우기 
 
 회원 가입할 때 작성한 이름과 이메일을 DB에서 가져와서 사용자가 입력한 값과 비교를 해서 값이 일치할 때 사용자의 ID를 보여준다.
 
 ### 💻 code
 
 <details>
-<summary>MemberController.java</summary>
+<summary>notificationForm.jsp</summary>
 <div markdown="1">
-</div>
-</details> 
-<details>
-<summary>MemberServiceImpl.java</summary>
-<div markdown="1">
-</div>
-</details> 
-<details>
-<summary>memberMapper.xml</summary>
-<div markdown="1">
+
+```jsp
+<script type="text/javascript">
+$(function() {
+	$("#liked2").hide();
+	$("#liked3").show();
+	$("#liked4").hide();
+	$("#liked5").hide();
+
+    if ( ${ authUser.m_liked == 1 } ) {
+		$("#checkmark4").show();
+		$("input[name=m_liked]").prop("checked", true);
+		$(".liked").hide();
+		$("#liked3").show();
+	} else {
+		$("#checkmark4").hide();
+		$("input[name=m_liked]").prop("checked", false);
+		$(".liked").show();
+		$("#liked3").hide();
+	}						
+	
+    $("#liked").on("click", function() {
+		$(".liked").hide();
+		$("#liked").hide();
+		$("#liked2").show();
+		$("#liked3").hide();
+		$("#liked4").show();
+		$("#liked5").show();
+	});
+		
+	$("#liked2").on("click", function() {
+		$(".liked").show();
+		$("#liked").show();
+		$("#liked2").hide();
+		$("#liked4").hide();
+		$("#liked5").hide();
+							
+		if ( ${ authUser.m_liked == 1 } ) {
+			$("#liked3").show();
+			$(".liked").hide();
+		} else {
+			$("#liked3").hide();
+			$(".liked").show();
+		}
+    }
+});
+</script>
+```
+
 </div>
 </details> 
 
@@ -245,41 +494,147 @@ throws Exception {
 
 ### 📷 View
 
+
+
 </div>
 </details> 
 
 <hr>
 
-
-
-### ✔️ 알림 설정 변경
+### ✔️ 사진 업로드  
 
 회원 가입할 때 작성한 이름과 이메일을 DB에서 가져와서 사용자가 입력한 값과 비교를 해서 값이 일치할 때 사용자의 ID를 보여준다.
 
 ### 💻 code
 
 <details>
-<summary>MemberController.java</summary>
+<summary>ProfilePictureHandler.java</summary>
 <div markdown="1">
-</div>
-</details> 
-<details>
-<summary>MemberServiceImpl.java</summary>
-<div markdown="1">
-</div>
-</details> 
-<details>
-<summary>memberMapper.xml</summary>
-<div markdown="1">
-</div>
-</details> 
+
+ ```java
+@MultipartConfig(
+		location = "C:\\Users\\Default\\Downloads",
+		fileSizeThreshold = -1,   
+		maxFileSize = 1024*1024*10,
+		maxRequestSize = 1024*1024*50*5
+)
+
+private String processSubmit(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
+
+    request.setCharacterEncoding("UTF-8");
+	response.setContentType("text/html; charset=UTF-8");
+	      
+    // json 으로 첨부파일 정보를 반환하는 ArrayList
+    List<ProfilePicture> list = new ArrayList<>();
+
+	PrintWriter out = response.getWriter();
+	String contentType = request.getContentType();      
+	
+    JSONObject jsonData = new JSONObject();	
+    int fileLength = 0;
+	     
+    //String uploadFolder = "C:\\upload";
+	String uploadFolder = request.getSession().getServletContext().getRealPath("upload");
+	System.out.println( uploadFolder );
+	    
+	// ~upload/2023/06/09			parent			child
+	File upLoadPath = new File(uploadFolder, getFolder());
+	if( !upLoadPath.exists()) upLoadPath.mkdirs();
+	      
+	if ( contentType != null && contentType.toLowerCase().startsWith("multipart/")) { // 파일 업로드 하러 왔냐?
+	  	// 첨부된 파일을 getPart()메서드로  컬렉션으로 얻어오기 
+	   	Collection<Part> parts = request.getParts();
+	   	for (Part part : parts) {
+            
+	   		ProfilePicture attachDTO = new ProfilePicture();	            
+	    	String paramName = part.getName(); // input type=file의 파라미터명(name속성)
+	    	contentType = part.getContentType();
+	    		
+	    	//System.out.printf("paramName=%s,contentType=%s\n", paramName,contentType );
+	    	if( part.getHeader("Content-Disposition").contains("filename=") ) { // 첨부된 파일 있음
+	    		String fileName = part.getSubmittedFileName();
+	    		long size = part.getSize();
+	    		// System.out.printf("fileName=%s, size=%d\n", fileName, size);
+	    		attachDTO.setAf_ex_name(fileName);  // ㄱ
+	    			
+	    		if (size > 0) {
+	    			UUID uuid = UUID.randomUUID();
+	    			String filePath = String.format("%s\\%s_%s", upLoadPath, uuid.toString(), fileName);
+	    			part.write( filePath ); // 파일 저장
+	    			part.delete(); // 임시 파일 즉시 삭제
+	    			fileLength++;
+	                  
+	    			attachDTO.setUuid(uuid.toString()) ;  // ㄴ
+	                 
+	    			// 이미지파일인 경우에는 섬네일 생성
+	    			File f = new File(filePath);
+	    			if( checkImageType(f) ) { 
+	    				FileInputStream fis = new FileInputStream(f);
+	    				filePath = String.format("%s\\s_%s_%s", upLoadPath, uuid.toString(), fileName);
+	                     
+	    				attachDTO.setAf_path(filePath.substring( filePath.indexOf("\\fileUploadPro") ))  ;  // ㄷ
+	                     
+	    				FileOutputStream thumbnail = new FileOutputStream(filePath);
+	    				Thumbnailator.createThumbnail(fis, thumbnail, 250, 250);
+	    				thumbnail.close();
+	    				fis.close();
+	                     
+	    				attachDTO.setAf_image("1"); // ㄹ
+	    			} // if
+	    		} // if
+	    	}  // if
+	    	list.add(attachDTO); // ㅁ
+	    } // for
+	}        
+	    //jsonData.put("result", fileLength);
+	    //out.append(jsonData.toString());     
+	    // [{},{},{}]
+	JSONArray jsonArray = JSONArray.fromObject(list);
+	out.append(jsonArray.toString());
+	System.out.println(jsonArray.toString());
+	    
+	return jsonArray.toString();
+}
+
+// 날짜별 파일 저장하기 위한 폴더명 생성함수
+private String getFolder() {
+
+    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+	Date date = new Date();
+	String folderName = sdf.format(date); // 2023\\06\\09
+		    
+	return folderName.replace("-", File.separator);
+} // getFolder
+		   
+// 이미지 여부 체크 함수 -> 이미지면 썸네일 만들것
+public boolean checkImageType(File file) {
+    try {
+		String contentType = Files.probeContentType(file.toPath());
+	    System.out.println("> contentType : " + contentType);
+		        
+	    return contentType.startsWith("image");
+	} catch (Exception e) {
+		System.out.println("checkImageError");
+		e.printStackTrace();
+	} // try		
+	return false;
+} // checkImage
+ ```
 
 
+
+</div>
+</details> 
 
 ### 📷 View
+
+
 
 </div>
 </details> 
 
 <hr>
+
+
+
 
