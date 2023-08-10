@@ -48,13 +48,17 @@ throws Exception {
 </br>
 
 
+
+
 <details>
 <summary>ViewInfo</summary>
 <div markdown="1">
 
+
+
 <details>
 <summary>ViewProjectService.java</summary>
-<div markdown="2">
+<div markdown="1">
 
 ```java
 public ViewInfo getViewInfo(Connection conn, Project project)  {
@@ -112,7 +116,7 @@ public ViewInfo getViewInfo(Connection conn, Project project)  {
 
 <details>
 <summary>DAO.java</summary>
-<div markdown="2">
+<div markdown="1">
 
 ```java
 // 프로젝트 객체 (ProjectDAO)	
@@ -175,7 +179,7 @@ public int SumByProCd(Connection conn, String pro_cd) throws SQLException {
 
 <details>
 <summary>view.jsp</summary>
-<div markdown="2">
+<div markdown="1">
 
 ```jsp
 <div class="ProjectIntroduction__StatusTitle-sc-1o2ojgb-13 deuGqH">모인금액</div>
@@ -222,7 +226,7 @@ public int SumByProCd(Connection conn, String pro_cd) throws SQLException {
 </div>
 </details> 
 
-
+</br>
 
 <details>
 <summary>ViewCreator</summary>
