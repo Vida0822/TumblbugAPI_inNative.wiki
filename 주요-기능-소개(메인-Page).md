@@ -326,9 +326,7 @@ $(".gmtBcV").on("click", function() {
 </details> 
 
 
-<hr>
 
-</br></br></br></br></br>
 
 
 
