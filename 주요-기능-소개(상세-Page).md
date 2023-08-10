@@ -54,6 +54,7 @@ throws Exception {
 <summary>ViewInfo</summary>
 <div markdown="1">
 
+</br>
 
 * ViewProjectService.java
 
@@ -219,10 +220,9 @@ public int SumByProCd(Connection conn, String pro_cd) throws SQLException {
 <details>
 <summary>ViewCreator</summary>
 <div markdown="1">
+</br>
 
-<details>
-<summary>ViewProjectService.java</summary>
-<div markdown="1">
+* ViewProjectService.java
 
 ```java
 public ViewCreator getViewCreator(Connection conn, Project project)  {
@@ -248,12 +248,8 @@ public ViewCreator getViewCreator(Connection conn, Project project)  {
 } // getViewCreator
 ```
 
-</div>
-</details> 
 
-<details>
-<summary>DAO.java</summary>
-<div markdown="1">
+* DAO.java
 
 ```java
 // 창작자(MemberDAO)	
@@ -283,16 +279,12 @@ public File selectByMemCd(Connection conn, String m_cd) throws SQLException {
 }        
 ```
 
-</div>
-</details> 
 
 </br>
 
 
+* view.jsp
 
-<details>
-<summary>view.jsp</summary>
-<div markdown="1">
 
 ```jsp
 <div class="style__CreatorCardLabel-zdrmr6-7 dmVSrK">창작자 소개</div>
@@ -311,9 +303,6 @@ public File selectByMemCd(Connection conn, String m_cd) throws SQLException {
 	</div>
 <div class="style__CreatorBiography-zdrmr6-15 gCgNNm">${viewCreator.pro_ct_intro}</div>
 ```
-
-</div>
-</details> 
 
 </div>
 </details> 
