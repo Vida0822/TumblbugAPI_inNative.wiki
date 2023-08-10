@@ -312,9 +312,7 @@ public File selectByMemCd(Connection conn, String m_cd) throws SQLException {
 <summary>ViewPlan</summary>
 <div markdown="1">
 
-<details>
-<summary>ViewProjectService.java</summary>
-<div markdown="1">
+* ViewProjectService.java
 
 ```java
 public ViewPlan getViewPlan(Connection conn, Project project) {
@@ -332,12 +330,8 @@ public ViewPlan getViewPlan(Connection conn, Project project) {
 } // getViewPlan
 ```
 
-</div>
-</details> 
 
-<details>
-<summary>DAO.java</summary>
-<div markdown="1">
+* DAO.java
 
 ```java
 // 프로젝트 계획 (PlanDAO)
@@ -366,13 +360,7 @@ public Policy selectByCd(Connection conn, String pro_cd) throws SQLException {
 }                   
 ```
 
-</div>
-</details> 
-
-<details>
-<summary>view.jsp</summary>
-<div markdown="1">
-
+* view.jsp
 ```jsp
 <div class="style__StoryCardInner-qkz7cf-1 RYxUo">
 	<div id="purpose" class="style__StorySection-qkz7cf-7 eRgkPx">
@@ -427,8 +415,6 @@ public Policy selectByCd(Connection conn, String pro_cd) throws SQLException {
 ```
 
 </div>
-</details> 
-</div>
 </details>
 
 
@@ -438,9 +424,7 @@ public Policy selectByCd(Connection conn, String pro_cd) throws SQLException {
 <summary>GiftCards</summary>
 <div markdown="1">
 
-<details>
-<summary>ViewProjectService.java</summary>
-<div markdown="2">
+* ViewProjectService.java
 
 ```java
 public ArrayList<GiftCard> getGiftCard(Connection conn, ArrayList<Gift> giftList)  {
@@ -479,12 +463,8 @@ public ArrayList<GiftCard> getGiftCard(Connection conn, ArrayList<Gift> giftList
 } // getViewPresent
 ```
 
-</div>
-</details> 
 
-<details>
-<summary>DAO.java</summary>
-<div markdown="1">
+* DAO.java
 
 ```java
 // 프로젝트 별 선물목록 (GiftDAO)
@@ -528,15 +508,9 @@ public ArrayList<ItemSet> selectByGiftCd(Connection conn,String gift_cd) throws 
 }           
 ```
 
-</div>
-</details> 
 
 
-
-<details>
-<summary>view.jsp</summary>
-<div markdown="1">
-
+* view.jsp
 ```jsp
 <div id="giftSelect" class="Rewards__RewardsLabel-kxhggz-3 hgFOaN">선물 선택</div>
 	<c:forEach var="giftCard" items="${giftCards}" varStatus="status">
@@ -598,9 +572,6 @@ public ArrayList<ItemSet> selectByGiftCd(Connection conn,String gift_cd) throws 
 </div>
 ```
 
-</div>
-</details> 
-
 </br>
 
 </div>
@@ -622,12 +593,7 @@ public ArrayList<ItemSet> selectByGiftCd(Connection conn,String gift_cd) throws 
 <hr>
 
 
-
-
-
-
-
-<hr>
+<br>
 
 ### ✔️ 대표 이미지 슬라이드  
 
