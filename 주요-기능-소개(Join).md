@@ -1,6 +1,6 @@
-# 📌 Join
+# 📌 회원가입 
 
-### ✔️ 회원가입 
+### ✔️ 계정 생성
 
 * 회원가입 요청 시 매개변수로 넘어온 '이름, 이메일, 비밀번호'을 받아 회원가입에 필요한 정보를 정리해둔 joinRequest 객체 생성
 
@@ -397,35 +397,165 @@ $(function(){
 
 
 
-### ✔️ 회원 탈퇴
 
-회원 가입할 때 작성한 이름과 이메일을 DB에서 가져와서 사용자가 입력한 값과 비교를 해서 값이 일치할 때 사용자의 ID를 보여준다.
+
+# 📌 회원탈퇴
+
+### ✔️ 계정 삭제 
 
 ### 💻 code
 
 <details>
-<summary>MemberController.java</summary>
+<summary>LeaveHandler.java</summary>
 <div markdown="1">
+
+```java
+	private String processSubmit(HttpServletRequest req, HttpServletResponse res) throws IOException {
+		Member member = (Member)req.getSession().getAttribute("authUser");
+		String email = member.getM_email();
+		String password = req.getParameter("password");
+
+		LeaveRequest leaveReq = new LeaveRequest(email, password);
+		
+		Map<String, Boolean> errors = new HashMap<>();
+		req.setAttribute("errors", errors); 
+		
+		leaveReq.validate(errors);
+		
+		if (!errors.isEmpty()) {
+			return FORM_VIEW;
+		} //if 
+		
+		// 회원탈퇴 처리 - DB 
+		try {
+			leaveService.leave(leaveReq);
+			
+			HttpSession session = req.getSession(false);
+			if (session != null) {
+				session.invalidate();
+			}
+			res.sendRedirect(req.getContextPath() + "/index.jsp?delete=success"); // 아예 메인으로, 로그인 창이 아니라
+			return null;			
+		} catch (EmailPasswordNotMatchedException e) {
+			return FORM_VIEW;
+		}
+	}
+```
+
 </div>
 </details> 
+
 <details>
-<summary>MemberServiceImpl.java</summary>
+<summary>LeaveService.java</summary>
 <div markdown="1">
+
+```java
+public void leave(LeaveRequest leaveReq) {
+		Connection conn = null;
+		try {
+			conn = ConnectionProvider.getConnection();
+			conn.setAutoCommit(false);
+			
+			 Member member = memberDao.selectById(conn, leaveReq.getEmail()); 
+			 if ( !leaveReq.getPassword().equals( member.getM_password() ) ) {
+				 JdbcUtil.rollback(conn);
+				 throw new EmailPasswordNotMatchedException();
+			 }
+			 
+			memberDao.delete(conn, leaveReq.getEmail());
+			
+			conn.commit();
+		} catch (SQLException | NamingException e) {
+			JdbcUtil.rollback(conn); // service의 주기능 : 잘못되면 전체 롤백 
+			throw new RuntimeException(e);
+		} finally {
+			JdbcUtil.close(conn);
+		}
+	}
+```
+
 </div>
 </details> 
+
 <details>
-<summary>memberMapper.xml</summary>
+<summary>MemberDAO.java</summary>
 <div markdown="1">
 </div>
 </details> 
+
+```java
+public Member selectById(Connection conn, String email) throws SQLException {
+	PreparedStatement pstmt = null;
+	ResultSet rs = null;
+	try {
+		pstmt = conn.prepareStatement(
+				"select * from member where M_email = ?"); 
+        
+        	/* 코딩 생략 */ 
+    }
+}//selectById
+
+// delete (계정 삭제, 회원탈퇴)
+public void delete(Connection conn, String email) throws SQLException {
+	try (PreparedStatement pstmt 
+      = conn.prepareStatement("DELETE member WHERE m_email = ?")) {
+		pstmt.setString(1, email);
+		pstmt.executeUpdate();
+	}
+} // delete
+```
 
 
 
 ### 📷 View
 
+<details>
+<summary>Image</summary>
+<div markdown="1">
+</div>
+</details> 
+
+</div>
+</details> 
 
 
 
 
-### 
 
+### ✔️ 어쩌구 프론트 기능 
+
+### 💻 code
+
+<details>
+<summary>leaveForm.jsp</summary>
+<div markdown="1">
+
+```jsp
+<script type="application/javascript" src="https://d2om2e6rfn032x.cloudfront.net/wpa/bundle.app.288ae46796cac762828d.js"></script>
+<script>
+if (!(window.navigator.userAgent.match(/MSIE|Internet Explorer|Trident/i))) {
+   const s = document.createElement('script');
+   s.type = 'text/javascript';
+   s.src = 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js';
+   s.charset = 'UTF-8';
+   const x = document.querySelector('body');
+   x.appendChild(s, x);
+}
+</script>      
+```
+
+</div>
+</details> 
+
+### 📷 View
+
+<details>
+<summary>Image</summary>
+<div markdown="1">
+</div>
+</details> 
+
+
+
+</div>
+</details> 
