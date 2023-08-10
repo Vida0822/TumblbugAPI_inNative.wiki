@@ -481,8 +481,7 @@ public void leave(LeaveRequest leaveReq) {
 <details>
 <summary>MemberDAO.java</summary>
 <div markdown="1">
-</div>
-</details> 
+
 
 ```java
 public Member selectById(Connection conn, String email) throws SQLException {
@@ -505,7 +504,8 @@ public void delete(Connection conn, String email) throws SQLException {
 	}
 } // delete
 ```
-
+</div>
+</details> 
 
 
 ### 📷 View
