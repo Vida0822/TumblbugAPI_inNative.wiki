@@ -240,7 +240,7 @@ public int SumByProCd(Connection conn, String pro_cd) throws SQLException {
 
 <hr>
 
-</br></br></br>
+
 
 ### ✔️ 카테고리 상단바 
 
@@ -328,7 +328,7 @@ $(".gmtBcV").on("click", function() {
 
 
 
-
+<br><br>
 
 
 # 📌 검색 페이지
