@@ -47,7 +47,10 @@ throws Exception {
 
 </br>
 
-* ViewInfo
+
+<details>
+<summary>ViewInfo</summary>
+<div markdown="1">
 
 <details>
 <summary>ViewProjectService.java</summary>
@@ -216,9 +219,14 @@ public int SumByProCd(Connection conn, String pro_cd) throws SQLException {
 </div>
 </details> 
 
+</div>
+</details> 
 
 
-* ViewCreator
+
+<details>
+<summary>ViewCreator</summary>
+<div markdown="1">
 
 <details>
 <summary>ViewProjectService.java</summary>
@@ -315,9 +323,13 @@ public File selectByMemCd(Connection conn, String m_cd) throws SQLException {
 </div>
 </details> 
 
+</div>
+</details> 
 
 
-* ViewPlan
+<details>
+<summary>ViewPlan</summary>
+<div markdown="1">
 
 <details>
 <summary>ViewProjectService.java</summary>
@@ -435,16 +447,19 @@ public Policy selectByCd(Connection conn, String pro_cd) throws SQLException {
 
 </div>
 </details> 
+</div>
+</details>
 
 
 
 
-
-* GiftCards
+<details>
+<summary>GiftCards</summary>
+<div markdown="1">
 
 <details>
 <summary>ViewProjectService.java</summary>
-<div markdown="1">
+<div markdown="2">
 
 ```java
 public ArrayList<GiftCard> getGiftCard(Connection conn, ArrayList<Gift> giftList)  {
@@ -606,6 +621,9 @@ public ArrayList<ItemSet> selectByGiftCd(Connection conn,String gift_cd) throws 
 </details> 
 
 </br>
+
+</div>
+</details>
 
 ### 📷 View
 
