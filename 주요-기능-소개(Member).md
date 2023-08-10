@@ -183,11 +183,43 @@ throws Exception {
 <hr>
 
 
-
-
 # 📌 MyPage(회원 정보 수정)
 
-### ✔️ MyPage(회원 정보 수정)
+### ✔️ 프로필 편집 
+
+회원 가입할 때 작성한 이름과 이메일을 DB에서 가져와서 사용자가 입력한 값과 비교를 해서 값이 일치할 때 사용자의 ID를 보여준다.
+
+### 💻 code
+
+<details>
+<summary>MemberController.java</summary>
+<div markdown="1">
+</div>
+</details> 
+<details>
+<summary>MemberServiceImpl.java</summary>
+<div markdown="1">
+</div>
+</details> 
+<details>
+<summary>memberMapper.xml</summary>
+<div markdown="1">
+</div>
+</details> 
+
+
+
+
+### 📷 View
+
+</div>
+</details> 
+
+<hr>
+
+
+
+### ✔️ 계정정보 편집 
 
 회원 가입할 때 작성한 이름과 이메일을 DB에서 가져와서 사용자가 입력한 값과 비교를 해서 값이 일치할 때 사용자의 ID를 보여준다.
 
@@ -212,3 +244,42 @@ throws Exception {
 
 
 ### 📷 View
+
+</div>
+</details> 
+
+<hr>
+
+
+
+### ✔️ 알림 설정 변경
+
+회원 가입할 때 작성한 이름과 이메일을 DB에서 가져와서 사용자가 입력한 값과 비교를 해서 값이 일치할 때 사용자의 ID를 보여준다.
+
+### 💻 code
+
+<details>
+<summary>MemberController.java</summary>
+<div markdown="1">
+</div>
+</details> 
+<details>
+<summary>MemberServiceImpl.java</summary>
+<div markdown="1">
+</div>
+</details> 
+<details>
+<summary>memberMapper.xml</summary>
+<div markdown="1">
+</div>
+</details> 
+
+
+
+### 📷 View
+
+</div>
+</details> 
+
+<hr>
+
