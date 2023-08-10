@@ -520,7 +520,7 @@ public void delete(Connection conn, String email) throws SQLException {
 </details> 
 
 
-
+<hr>
 
 
 ### ✔️ 어쩌구 프론트 기능 
