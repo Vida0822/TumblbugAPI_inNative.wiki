@@ -181,7 +181,8 @@ throws Exception {
 
 
 <hr>
-
+<br>
+<br>
 
 # 📌 MyPage(회원 정보 수정)
 
@@ -216,7 +217,6 @@ throws Exception {
 </details> 
 
 <hr>
-
 
 
 ### ✔️ 계정정보 편집 
