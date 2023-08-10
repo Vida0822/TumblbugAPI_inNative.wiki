@@ -2,6 +2,629 @@
 
 ### ✔️ 프로젝트 상세보기 
 
+<details>
+<summary>ViewHandler.java</summary>
+<div markdown="1">   
+
+```java
+public String process(HttpServletRequest request, HttpServletResponse response) 
+throws Exception {		
+	Map<String, Boolean> errors = new HashMap<>();
+	request.setAttribute("errors", errors);
+			
+	String pro_cd = request.getParameter("pro_cd") ; 
+			
+	try (Connection conn = ConnectionProvider.getConnection()) {	
+		Project project = projectDao.selectByCd(conn, pro_cd) ; // 프로젝트 객체 얻어와서 
+				
+		ViewInfo viewInfo = viewProjectService.getViewInfo(conn,project) ;//section 1 정보 
+		ArrayList<File> imageFiles = fileDAO.selectAllByPro_cd(conn,project.getPro_cd()); 
+		ViewPlan viewPlan = viewProjectService.getViewPlan(conn, project) ; 
+	 	ViewCreator viewCreator = viewProjectService.getViewCreator(conn, project) ; 
+								
+		ArrayList<Gift> giftList = giftDao.selectList(conn , project);
+		ArrayList<GiftCard> giftCards = viewProjectService.getGiftCard(conn, giftList) ; 
+				
+		request.setAttribute("viewInfo", viewInfo);
+		request.setAttribute("imageFiles", imageFiles);
+		request.setAttribute("viewPlan", viewPlan);
+		request.setAttribute("viewCreator", viewCreator);
+		request.setAttribute("giftCards", giftCards); 
+		request.setAttribute("pro_cd", pro_cd);
+								 
+		return FORM_VIEW; 
+            
+	}catch (Exception e) {
+		System.out.println("> ViewHandler() processSubmit() Exception...");
+		e.printStackTrace();
+		return null;
+	} // try 
+}// process
+```
+
+</div>
+</details> 
+
+</br>
+
+* ViewInfo
+
+<details>
+<summary>ViewProjectService.java</summary>
+<div markdown="1">
+
+```java
+public ViewInfo getViewInfo(Connection conn, Project project)  {
+	ViewInfo viewInfo  = null; // 결과 객체 
+			
+	DetailCategory detailCategory = null;
+	String pro_long = null ; 
+	ArrayList<File> imageFiles = null ;
+	int paySum=0; 
+	int ach_rate =0 ; 
+	int left_days =0 ; 
+	int pro_sup =0; 
+	int pro_price =0 ; 
+	Date pro_start = null; 
+	Date pro_end = null;
+	Date pay_date = null ;
+					
+	try {
+	// 세부 카테고리 이름 
+		detailCategory = detailCategoryDao.selectByProCd(conn, project.getPro_cd());	
+	// 긴제목
+		pro_long = project.getPro_long();
+	// 대표이미지 
+		imageFiles = fileDAO.selectAllByPro_cd(conn, project.getPro_cd()); 			
+	// 모인금액 
+		paySum = payDAO.SumByProCd(conn, project.getPro_cd()); 			
+	// 달성률
+		ach_rate =(int)(paySum/(float)project.getPro_price()*100);  	
+	// 남은기간 
+		left_days = (int)((project.getPro_end().getTime() - new Date().getTime())/1000/60/60/24)+1;			
+	// 후원자수 
+		pro_sup = project.getPro_sup(); 			
+	// 목표금액
+		pro_price = project.getPro_price(); 			
+	// 시작일 
+		pro_start = project.getPro_start();			
+	// 종료일 
+		pro_end = project.getPro_end(); 			
+	// 결제 예상일 = 종료일 + 하루 
+		long oneday = 24L * 60 * 60 * 1000 ; 
+		pay_date = new Date( pro_end.getTime() +oneday); 
+
+	} catch (SQLException e) {
+		System.out.println("getViewInfo() 쿼리작업 진행 중 오류발생  ");
+		e.printStackTrace();
+	}			
+	return new ViewInfo(detailCategory, pro_long,imageFiles,(int)paySum, ach_rate
+                           , left_days,pro_sup,pro_price, pro_start, pro_end, pay_date);
+
+} //  getViewInfo
+```
+
+</div>
+</details> 
+
+<details>
+<summary>DAO.java</summary>
+<div markdown="1">
+
+```java
+// 프로젝트 객체 (ProjectDAO)	
+public Project selectByCd(Connection conn, String pro_cd) throws SQLException {
+	PreparedStatement pstmt = null;
+	ResultSet rs = null;
+		
+	try {
+		String sql = "SELECT * "
+			+ "FROM project "
+					+ "WHERE pro_cd =? " ; 
+       /* 코딩 생략 (Project) */ 
+    }
+}        
+
+// 프로젝트 이미지 (FileDAO)
+public ArrayList<File> selectAllByPro_cd(Connection conn, String pro_cd) throws SQLException {
+	ArrayList<File> list = null;
+	File dto = null;
+			
+	try {
+		String sql = "SELECT * "
+				+ "FROM ATT_FILE "
+				+ "WHERE pro_cd = ? ";
+      /* 코딩 생략 (DetailCategory) */ 
+    }
+}
+// 세부 카테고리 (DetailCategoryDAO)
+public DetailCategory selectByProCd(Connection conn, String pro_cd) throws SQLException {
+	PreparedStatement pstmt = null;
+	ResultSet rs = null;
+		
+	try {
+		String sql = "SELECT d.* "
+				+ "FROM PROJECT p JOIN DTL_CTG d ON p.dtl_ctg_code = d.dtl_ctg_code "
+				+ "WHERE PRO_CD = ? ";
+        /* 코딩 생략 (DetailCategory) */ 
+    }
+}
+
+
+// 모인금액 (PayDAO)
+public int SumByProCd(Connection conn, String pro_cd) throws SQLException {
+	PreparedStatement pstmt = null;
+	ResultSet rs = null;
+		
+	try {
+	String sql = "SELECT SUM(sp_total) sum  "
+			+ "FROM SP_PAY "
+			+ "WHERE pro_cd = ? ";
+	  /* 코딩 생략 (DetailCategory) */ 
+    }
+}
+```
+
+</div>
+</details> 
+
+
+
+<details>
+<summary>view.jsp</summary>
+<div markdown="1">
+
+```jsp
+<div class="ProjectIntroduction__StatusTitle-sc-1o2ojgb-13 deuGqH">모인금액</div>
+	<div class="ProjectIntroduction__StatusValue-sc-1o2ojgb-14 gMNqnP">
+<span><fmt:formatNumber value="${viewInfo.paySum}" pattern="#,###"/>원</span>
+<span class="hcxUDh">${viewInfo.ach_rate}%</span>
+        
+<div class="ProjectIntroduction__StatusTitle-sc-1o2ojgb-13 deuGqH">남은시간</div>
+	<div class="gMNqnP"> ${viewInfo.left_days}일</div>
+</div>
+<div class="ProjectIntroduction__StatusTitle-sc-1o2ojgb-13 deuGqH">후원자</div>
+	<div class="gMNqnP">${viewInfo.pro_sup}명</div>
+</div>
+
+<dl class="FundingInformation__InfoItem-cjd67l-2 jpWwDl">
+	<dt class="FundingInformation__Title-cjd67l-3 hyqDdj">목표금액</dt>
+		<dd class="FundingInformation__Desc-cjd67l-4 hiQvph">
+			<fmt:formatNumber value="${viewInfo.pro_price}" pattern="#,###" /> 원
+		</dd>
+    </dt>
+</dl>
+<dl class="FundingInformation__InfoItem-cjd67l-2 jpWwDl">
+	<dt class="FundingInformation__Title-cjd67l-3 hyqDdj">펀딩 기간</dt>
+		<dd class="FundingInformation__Desc-cjd67l-4 hiQvph">
+			<fmt:formatDate value="${viewInfo.pro_start}" pattern="yyyy.MM.dd" />
+				~
+			<fmt:formatDate value="${viewInfo.pro_end}" pattern="yyyy.MM.dd" />
+			<span class="FundingInformation__DdayLabel-cjd67l-5 hyEFUc">${viewInfo.left_days}일 남음</span>
+		</dd>
+	</dt>
+</dl>
+<dl class="FundingInformation__InfoItem-cjd67l-2 jpWwDl">
+	<dt class="FundingInformation__Title-cjd67l-3 hyqDdj">결제</dt>
+		<dd class="FundingInformation__Desc-cjd67l-4 hiQvph">
+		목표금액 달성시 <fmt:formatDate value="${viewInfo.pay_date}" pattern="yyyy.MM.dd" /> 에 결제 진행
+		</dd>
+    </dt>
+</dl>
+```
+
+</div>
+</details> 
+
+
+
+* ViewCreator
+
+<details>
+<summary>ViewProjectService.java</summary>
+<div markdown="1">
+
+```java
+public ViewCreator getViewCreator(Connection conn, Project project)  {
+		
+	Member member = null ; 
+	File creatorPhoto = null; 
+	int lastSession = 0 ; 
+	String pro_ct_intro = null; ; 
+		
+	try {
+	// 회원이름 (위한 멤버객체) 
+		member = memberDao.selectByCd(conn, project.getM_cd()) ; 		
+	// 회원사진 
+		creatorPhoto = fileDAO.selectByMemCd(conn, project.getM_cd()); 		
+	// 마지막 로그인 시간 
+		lastSession = 3; 		
+	// 창작자 소개 
+		pro_ct_intro = project.getPro_ct_intro(); 		
+	}catch (SQLException e) {
+		System.out.println("getViewInfo() 쿼리작업 진행 중 오류발생  ");
+	} 	
+	return new ViewCreator(member, creatorPhoto, lastSession, pro_ct_intro);   
+} // getViewCreator
+```
+
+</div>
+</details> 
+
+<details>
+<summary>DAO.java</summary>
+<div markdown="1">
+
+```java
+// 창작자(MemberDAO)	
+public Member selectByCd(Connection conn, String m_cd) throws SQLException {
+	PreparedStatement pstmt = null;
+	ResultSet rs = null;
+		
+	try {
+		String sql = "SELECT * "
+				+ "FROM MEMBER "
+				+ "WHERE m_cd = ? ";
+	  /* 코딩 생략 (DetailCategory) */ 
+    }
+}        
+
+// 창작자 사진(FileDAO)
+public File selectByMemCd(Connection conn, String m_cd) throws SQLException {
+	PreparedStatement pstmt = null;
+	ResultSet rs = null;
+		
+	try {
+		String sql = "SELECT * "
+				+ "FROM ATT_FILE "
+				+ "WHERE m_cd = ? ";
+     /* 코딩 생략 (DetailCategory) */ 
+    }
+}        
+```
+
+</div>
+</details> 
+
+</br>
+
+
+
+<details>
+<summary>view.jsp</summary>
+<div markdown="1">
+
+```jsp
+<div class="style__CreatorCardLabel-zdrmr6-7 dmVSrK">창작자 소개</div>
+	<a target="_blank" href="창작자조회.do?m_cd=${viewCreator.member.m_cd}">
+		<span class="profileImage"></span>
+    </a>
+	<div class="style__TopWrap-zdrmr6-11 jzUMVs">
+		<a target="_blank" href="창작자조회.do?m_cd=${viewCreator.member.m_cd}">
+			<span class="fbGokX">${viewCreator.member.m_name}</span>
+        </a>
+	</div>
+	<div class="style__BottomWrap-zdrmr6-13 cJcdlm">
+		<div class="style__CreatorStats-zdrmr6-14 gbaRwX">
+			<span>마지막 로그인</span> <b> ${viewCreator.lastSession} 시간 전</b>
+		</div>
+	</div>
+<div class="style__CreatorBiography-zdrmr6-15 gCgNNm">${viewCreator.pro_ct_intro}</div>
+```
+
+</div>
+</details> 
+
+
+
+* ViewPlan
+
+<details>
+<summary>ViewProjectService.java</summary>
+<div markdown="1">
+
+```java
+public ViewPlan getViewPlan(Connection conn, Project project) {
+			
+	Plan projectPlan = null ; 
+	Policy policy = null ;
+			
+	try {
+		projectPlan = planDao.selectByCd(conn, project.getPro_cd()); 
+		policy = policyDao.selectByCd(conn, project.getPro_cd()); 
+	}catch (Exception e) {
+		System.out.println("getViewPlan() 쿼리작업 진행 중 오류발생  ");
+	}   
+	return new ViewPlan(projectPlan,policy) ; 
+} // getViewPlan
+```
+
+</div>
+</details> 
+
+<details>
+<summary>DAO.java</summary>
+<div markdown="1">
+
+```java
+// 프로젝트 계획 (PlanDAO)
+public Plan selectByCd(Connection conn, String pro_cd) throws Exception { 
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		
+		try {
+			String sql = "SELECT * "
+					+ "FROM PROJECT_PLAN "
+					+  "WHERE pro_cd =? " ; 
+     /* 코딩 생략 (Plan) */ 
+    }
+}                    
+// 프로젝트 정책 (PolicyDAO)            		
+public Policy selectByCd(Connection conn, String pro_cd) throws SQLException { 
+			PreparedStatement pstmt = null;
+			ResultSet rs = null;
+			
+			try {
+				String sql = "SELECT * "
+						+ "FROM TAS "
+						+  "WHERE pro_cd =? " ; 
+     /* 코딩 생략 (Policy) */ 
+    }
+}                   
+```
+
+</div>
+</details> 
+
+<details>
+<summary>view.jsp</summary>
+<div markdown="1">
+
+```jsp
+<div class="style__StoryCardInner-qkz7cf-1 RYxUo">
+	<div id="purpose" class="style__StorySection-qkz7cf-7 eRgkPx">
+		<div class="style__StorySectionTitle-qkz7cf-6 indCjw">프로젝트 소개</div>
+		${viewPlan.projectPlan.pp_intro}
+	</div>
+	<div id="budget" class="style__StorySection-qkz7cf-7 eRgkPx">
+		<div class="style__StorySectionTitle-qkz7cf-6 indCjw">프로젝트 예산</div>
+		${viewPlan.projectPlan.pp_budget}
+	</div>
+	<div id="schedule" class="style__StorySection-qkz7cf-7 eRgkPx">
+		<div class="style__StorySectionTitle-qkz7cf-6 indCjw">프로젝트 일정</div>
+		${viewPlan.projectPlan.pp_schd}
+	</div>
+	<div id="introduction" class="style__StorySection-qkz7cf-7 eRgkPx">
+		<div class="style__StorySectionTitle-qkz7cf-6 indCjw">프로젝트 팀 소개</div>
+		${viewPlan.projectPlan.pp_tintro}
+	</div>
+	<div id="rewardsDescription" class="style__StorySection-qkz7cf-7 eRgkPx">
+		<div class="style__StorySectionTitle-qkz7cf-6 indCjw">선물 설명</div>
+		${viewPlan.projectPlan.pp_gift}
+	</div>
+	<div id="refundExchangePolicy" class="style__StorySection-qkz7cf-7 eRgkPx">
+		<div class="style__StorySectionTitle-qkz7cf-6 indCjw">신뢰와 안전</div>
+		<div class="kddiiI">크라우드 펀딩에 대한 안내</div>
+		<dl>
+			<dt>
+				<img src="/wpa/1f66831ec9af8b200c2861bccde76bd5.png"
+				alt="">후원은 구매가 아닌 창의적인 계획에 자금을 지원하는 일입니다.
+			</dt>
+			<dd>전자상거래법상 통신판매는 소비자의 청약 전 규격, 제조연월일 등 구체적인 상품정보가 제공 가능한 것을 대상으로 합니다. 따라서 텀블벅에서의 후원은 통신판매에 해당하지 않고, 전자상거래법 및 소비자보호규정(수령 후 7일 내 청약철회 등)이 적용되지 않습니다.
+           </dd>
+		</dl>
+		<dl>
+			<dt>
+				<img src="/wpa/0a4ed12c1a38cc261a6ec633931e12b3.png" alt="">
+            	프로젝트는 계획과 달리 진행될 수 있습니다.
+			</dt>
+			<dd>예상을 뛰어넘는 멋진 결과가 나올 수 있지만 진행 과정에서 계획이 지연, 변경되거나 무산될 수도 있습니다. 본 프로젝트를 완수할 책임과 권리는 창작자에게 있습니다.
+            </dd>
+		</dl>
+	</div>
+	<div class="style__PolicyWrap-qkz7cf-10 eMPiYz refundPolicy">
+		<div class="style__SectionSubTitle-qkz7cf-9 kddiiI">프로젝트 정책</div>
+		<div class="policyContents">${viewPlan.policy.tas_policy}</div>
+	</div>
+	<div class="style__PolicyWrap-qkz7cf-10 eMPiYz refundPolicy">
+		<div class="style__SectionSubTitle-qkz7cf-9 kddiiI">예상되는 어려움</div>
+		<div class="policyContents">${viewPlan.policy.tas_exc}</div>
+	</div>
+</div>
+```
+
+</div>
+</details> 
+
+
+
+
+
+* GiftCards
+
+<details>
+<summary>ViewProjectService.java</summary>
+<div markdown="1">
+
+```java
+public ArrayList<GiftCard> getGiftCard(Connection conn, ArrayList<Gift> giftList)  {
+			
+	ArrayList<GiftCard> giftCards = new ArrayList<GiftCard>() ;  // 결과값 List 
+	Iterator<Gift> ir = giftList.iterator(); 
+			
+	while(ir.hasNext()) {
+				
+		Gift gift = ir.next(); 
+		int buyAmount =0 ; 
+		int leftAmount =0; 
+		int gift_min =0 ;
+		String gift_desc = null ; 
+		ArrayList<ItemSet> items  = null; 
+				
+		try {
+		// 선물별 후원자수 
+			buyAmount = payDAO.countByGiftCd(conn, gift.getGift_cd()) ; 	
+		// 남는 선물개수 
+			leftAmount = gift.getGift_amount() - buyAmount ; 		
+		// 선물가격 
+			gift_min = gift.getGift_min(); 
+		// 선물 설명 
+			gift_desc = gift.getGift_desc(); 				
+		// 아이템 목록 : 아이템 설정 테이블에서 '선물코드'로 조회 
+			items = itemSetDAO.selectByGiftCd(conn, gift.getGift_cd()); 				
+		}catch (Exception e) {
+			System.out.println("getGiftCard() 쿼리작업 진행 중 오류발생  ");
+		}
+		GiftCard giftCard 
+            = new GiftCard (gift,buyAmount,leftAmount,gift_min,gift_desc,items) ; 
+		giftCards.add(giftCard) ; 
+		} // while			
+	return giftCards ; 
+} // getViewPresent
+```
+
+</div>
+</details> 
+
+<details>
+<summary>DAO.java</summary>
+<div markdown="1">
+
+```java
+// 프로젝트 별 선물목록 (GiftDAO)
+public ArrayList<Gift> selectList(Connection conn, Project project ) throws SQLException{
+	ArrayList<Gift> list = null;
+	Gift dto = null;
+		
+	try {
+		String sql = "SELECT * "
+				+ "FROM GIFT "
+				+ "WHERE pro_cd=? ";
+     /* 코딩 생략 (Gifts) */ 
+    }
+}           		
+
+// 선물별 후원 건수 (PayDAO)
+public int countByGiftCd(Connection conn, String gift_cd) throws SQLException {
+	PreparedStatement pstmt = null;
+	ResultSet rs = null;
+		
+	try {
+		String sql = "SELECT Count(*) count  "
+				+ "FROM SP_PAY "
+				+ "WHERE gift_cd = ? ";
+     /* 코딩 생략 */ 
+    }
+}        
+
+// 선물별 아이템 목록 (ItenSetDAO)            
+public ArrayList<ItemSet> selectByGiftCd(Connection conn,String gift_cd) throws SQLException {
+		
+	ArrayList<ItemSet> list = null ; 
+	ItemSet dto = null; 
+		
+	String sql ="SELECT item_set_cd, item_cnt, gift_cd, s.item_cd, item_name "
+			+ "FROM item_set s "
+			+ "LEFT JOIN item i ON s.item_cd = i.item_cd "
+			+ "WHERE gift_cd = ? " ; 
+     	/* 코딩 생략 (Items) */ 
+    }
+}           
+```
+
+</div>
+</details> 
+
+
+
+<details>
+<summary>view.jsp</summary>
+<div markdown="1">
+
+```jsp
+<div id="giftSelect" class="Rewards__RewardsLabel-kxhggz-3 hgFOaN">선물 선택</div>
+	<c:forEach var="giftCard" items="${giftCards}" varStatus="status">
+		<section direction="right" class="ehQhai">
+			<div class="RewardCard__RewardHeader-sc-11jni8b-5 jeVDzr"
+               <c:if test="${status.first}">style="display: none;"</c:if>>
+			   <span class="cMOTuF">${giftCard.buyAmount}명이 선택</span>
+			</div>
+			<div class="sub-wrapper">
+				<fmt:formatNumber value="${giftCard.gift_min}" pattern="#,###"/> 원 +
+				<div class="bRlMcL"> ${giftCard.gift_desc}</div>
+			</div>
+			<ul class="RewardCard__Items-sc-11jni8b-14 cNnvBP"
+				<c:if test="${status.first}"> style="display: none;" </c:if>>
+				<c:forEach var="item" items="${giftCard.items}">
+					<li class="bpVZwd">&lt;${item.item_name}&gt;&nbsp;
+                        <span>( x ${item.item_cnt})</span></li>
+				</c:forEach>
+			</ul>
+		</section>
+		<section direction="right" class="gcTNai">
+			<div class="RewardCard__RewardHeader-sc-11jni8b-5 eHaKBF">
+				<span class="RewardCard__PledgeAmount-sc-11jni8b-6 cMOTuF">
+				${giftCard.buyAmount}명이 선택
+            	</span>
+			</div>
+			<div class="doSKXg">
+				<fmt:formatNumber value="${giftCard.gift_min}" pattern="#,###"/>  원 +
+				<div class="ihPVAR">${giftCard.gift_desc} </div>
+			</div>
+			<ul class="RewardCard__Items-sc-11jni8b-14 ivsvtS"
+				<c:if test="${status.first}"> style="display: none;" </c:if>>
+				<c:forEach var="item" items="${giftCard.items}">
+						<li class="kYvoWT">&lt;${item.item_name}&gt;&nbsp;<span>
+                              ( x ${item.item_cnt})</span></li>
+				</c:forEach>				
+			</ul>
+			<div class="RewardCard__DeliveryDate-sc-11jni8b-16 gRjZWy"
+				<c:if test="${status.first}"> style="display: none;" </c:if>>
+					<span>예상 전달일 &nbsp;<b>2023년 10월 25일</b></span>
+			</div>
+			<div class="ExtraPledge__Wrapper-sc-6m3rsu-0 ipAlaK">
+				<div>추가 후원금(선택)</div>
+				<div class="ciHGYP"><p class="fduvas"></p></div>
+			</div>
+			<div>*더 후원해주시면 프로젝트 성사가 앞당겨집니다.</div>
+			<div class="ExtraPledge__ButtonWrapper-sc-6m3rsu-2 xWAlK">
+				<button class="fnt-p2" color="gray10">+ 5천 원</button>
+				<button class="fnt-p2" color="gray10">+ 1만 원</button>
+				<button class="fnt-p2" color="gray10">+ 5만 원</button>
+				<button class="fnt-p2" color="gray10">+ 10만 원</button>
+			</div>
+			<button class="fnt-p1" color="main80">
+				<a id="deliverLink" href="/tumblbug/pay.do?pro_cd=${pro_cd}&gift_cd=${giftCard.gift.gift_cd}">															<span>${giftCard.gift_min}원 후원하기</span>
+				</a>
+			</button>
+		</section>
+	</c:forEach>
+</div>
+```
+
+</div>
+</details> 
+
+</br>
+
+### 📷 View
+
+<details>
+<summary>Image</summary>
+<div markdown="1">
+
+
+
+
+</div>
+</details> 
+
+
+<hr>
+
+
+
+
 
 
 
