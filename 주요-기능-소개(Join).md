@@ -395,9 +395,16 @@ $(function(){
 
 ### 📷 View
 
+<details>
+<summary>Image</summary>
+<div markdown="1">
+<br>
 
+<img width="400" alt="회원가입약관" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/9abcac06-b840-4678-b320-e37d64167b27">
 
-<hr>
+</div>
+</details> 
+
 
 
 <br>
