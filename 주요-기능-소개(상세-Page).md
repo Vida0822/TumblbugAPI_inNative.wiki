@@ -772,8 +772,8 @@ document.addEventListener("DOMContentLoaded", function() {
 <div markdown="1">
 
 <br>
-<img width="406" alt="네비게이션바1" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/0a082031-5a0f-48f1-8823-7a986aacb2d9">
-<img width="455" alt="네비게이션바2" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/b2b6ef6b-0bcd-473f-8148-453bed9f5119">
+<img width="400" alt="네비게이션바11" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/949ddfc4-2e4b-405a-b29a-f58b6e4ba539">
+<img width="400" alt="네비게이션바2" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/b2b6ef6b-0bcd-473f-8148-453bed9f5119">
 
 
 </div>
