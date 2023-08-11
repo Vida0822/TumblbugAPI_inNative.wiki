@@ -163,6 +163,8 @@ throws Exception {
 <details>
 <summary>Image</summary>
 <div markdown="1">
+<br>
+<img width="600" alt="로그아웃" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/687046b5-ed23-4a83-9fef-e1b9cfb7e895">
 </div>
 </details> 
 
