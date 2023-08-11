@@ -869,7 +869,7 @@ $(function() {
 <br>
 
 <img width="250" alt="선물선택1" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/20391fcf-f58a-4800-8f28-9c8b210482a1">
-<img width="300" alt="선물선택2" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/e12265b9-e396-455e-a88a-aa2f266f06f4">
+<img width="280" alt="선물선택2" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/e12265b9-e396-455e-a88a-aa2f266f06f4">
 </div>
 </details>
 
