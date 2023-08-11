@@ -238,7 +238,7 @@ throws Exception {
 
 <br>
 
-<img width="350"  height="550" alt="로그인o" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/654cc8d5-5d84-4f02-99b3-045267d18720">
+<img width="350"  height="530" alt="로그인o" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/654cc8d5-5d84-4f02-99b3-045267d18720">
 <img width="350" alt="로그인x" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/755c4369-f666-4776-8f29-e529b48e1566">
 
 </div>
