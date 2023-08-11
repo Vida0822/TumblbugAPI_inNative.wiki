@@ -182,6 +182,8 @@ public int SumByProCd(Connection conn, String pro_cd) throws SQLException {
 <details>
 <summary>Image</summary>
 <div markdown="1">
+<br>
+<img width="800" alt="목록보기" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/8101bc3c-81cd-4057-819f-91943258bf39">
 
 </div>
 </details> 
@@ -319,8 +321,9 @@ $(".gmtBcV").on("click", function() {
 <details>
 <summary>Image</summary>
 <div markdown="1">
-
-
+<br>
+<img width="400" alt="카테고리드롭다운" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/4300fb62-03d3-495b-936f-9db775f91bb5">
+<img width="400" alt="카테고리2" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/c14cd6dc-1371-4071-8f7e-257bbd679f1f">
 
 </div>
 </details> 
@@ -606,6 +609,9 @@ public ArrayList<Project> selectList(Connection conn, int searchCondition, Strin
 <summary>Image</summary>
 <div markdown="1">
 
+<br>
+<img width="800" alt="검색하기" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/d777c503-a275-454d-a57f-a5d78da2aa20">
+
 </div>
 </details> 
 
@@ -693,7 +699,7 @@ public ArrayList<Project> selectList(Connection conn, int searchCondition, Strin
 
 
 
-### ✔️ 프로젝트 달성률 벌 바 채우기 
+### ✔️ 달성률 바 
 
 ### 💻 code
 
@@ -718,7 +724,8 @@ public ArrayList<Project> selectList(Connection conn, int searchCondition, Strin
 <summary>Image</summary>
 <div markdown="1">
 
-
+<br>
+<img width="800" alt="달성률바" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/24702f76-6779-446a-934e-58c7c8584696">
 
 </div>
 </details> 
