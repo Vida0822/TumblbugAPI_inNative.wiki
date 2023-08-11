@@ -166,6 +166,73 @@ throws Exception {
 </div>
 </details> 
 
+<hr>
+### ✔️ 프로필 메뉴 
+
+### 💻 code
+
+<details>
+<summary>main.jsp</summary>
+<div markdown="1">
+
+
+```jsp
+<u:isLogin>
+	<!--  로그인이 되어있다면 아래 코딩 실행 -->
+	<div class="style__UserButtonWrapper-zxsodr-9 idLbRv">
+		<div class="style__UserButton-zxsodr-10 csOHNF" id="memberMenu">
+            <div class="style__UserText-zxsodr-11 fXtfpK">탁인혁</div>
+		</div>
+	<!-- 회원메뉴 -->
+	<div class="SNB__Wrapper-wpjnaw-1 VIJCO">
+		<div class="SNB__MenuList-wpjnaw-2 dBwYuQ">
+			<div class="SNB__MenuItem-wpjnaw-3 fBfUv">프로필</div>
+			<div class="SNB__MenuItem-wpjnaw-3 fBfUv">응원권</div>
+			<div class="SNB__MenuItem-wpjnaw-3 fBfUv">후원현황</div>
+			<div class="SNB__MenuItem-wpjnaw-3 fBfUv">관심 프로젝트</div>
+			<div class="SNB__MenuItem-wpjnaw-3 fBfUv">팔로우</div>
+			<div class="SNB__MenuItemDivider-wpjnaw-4 Tzsws"></div>
+			<div class="SNB__MenuItem-wpjnaw-3 fBfUv">알림</div>
+			<div class="SNB__MenuItem-wpjnaw-3 fBfUv">메시지</div>
+			<div class="SNB__BannerWrapper-wpjnaw-5 ebmLdF">
+				<div class="SNB__KakaoBanner-wpjnaw-6 kbsNhP">
+					<span>플친 추가하고 <br>프로젝트 추천받기</span>
+				</div>
+			</div>
+			<div class="SNB__BannerWrapper-wpjnaw-5 ebmLdF">
+				<div class="SNB__KakaoBannerBlack-wpjnaw-8 jYKuvz">
+					<div class="SNB__KakaoIconWrapperBlack-wpjnaw-9 imTRe">
+						<image id="image0_2786_249340" width="986" height="600"
+					</div>
+					<span>창작자 전용 플친! <br>펀딩 성공 꿀팁 받기</span>
+				</div>
+			</div>
+			<div class="SNB__MenuItem-wpjnaw-3 fBfUv">내가 만든 프로젝트</div>
+			<div class="SNB__MenuItem-wpjnaw-3 fBfUv" id="settinggo">설정</div>
+			<div class="SNB__MenuItem-wpjnaw-3 fBfUv" id="logoutgo">로그아웃</div>
+		</div>
+	</div>					
+</u:isLogin>
+<u:notLogin>
+	<!--  로그인이 안되어있다면 아래 코딩 실행 -->
+	<div class="style__UserButton-zxsodr-10 csOHNF" id="loginButton">
+		<div class="fXtfpK" id="loginButton">로그인/회원가입</div>
+	</div>
+</u:notLogin>
+```
+
+</div>
+</details>
+
+### 📷 View
+
+<details>
+<summary>Image</summary>
+<div markdown="1">
+</div>
+</details> 
+
+
 
 
 
