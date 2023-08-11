@@ -322,7 +322,7 @@ $(".gmtBcV").on("click", function() {
 <summary>Image</summary>
 <div markdown="1">
 <br>
-<img width="500" alt="카테고리드롭다운" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/4300fb62-03d3-495b-936f-9db775f91bb5">
+<img width="500" alt="카테고리드롭다운" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/4300fb62-03d3-495b-936f-9db775f91bb5"><br>
 <img width="500" alt="카테고리2" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/c14cd6dc-1371-4071-8f7e-257bbd679f1f">
 
 </div>
