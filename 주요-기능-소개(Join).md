@@ -523,7 +523,7 @@ public void delete(Connection conn, String email) throws SQLException {
 <hr>
 
 
-### ✔️ 어쩌구 프론트 기능 
+### ✔️  
 
 ### 💻 code
 
