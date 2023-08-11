@@ -132,7 +132,8 @@ public void insert(Connection conn, Member mem) throws SQLException {
 <details>
 <summary>Image</summary>
 <div markdown="1">
-
+<br>
+<img width="800" alt="회원가입" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/93fe0c6c-5cf7-4987-aab3-d8b4064a865f">
 
 
 
@@ -220,6 +221,8 @@ public void insert(Connection conn, Member mem) throws SQLException {
 <summary>Image</summary>
 <div markdown="1">
 
+<br>
+<img width="317" alt="회원가입 유효성" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/a6861361-f163-4f99-a317-231a46d3e0c0">
 
 </div>
 </details> 
@@ -288,7 +291,8 @@ confirmEmail.onkeyup = function (event) {
 <summary>Image</summary>
 <div markdown="1">
 
-
+<br>
+<img width="800" alt="아이디확인" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/b0a0b49d-0be3-454d-a471-0e98847d314a">
 
 
 </div>
