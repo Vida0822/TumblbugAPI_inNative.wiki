@@ -235,6 +235,12 @@ throws Exception {
 <details>
 <summary>Image</summary>
 <div markdown="1">
+
+<br>
+
+<img width="400" alt="로그인o" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/ead71c8b-4223-46ef-95da-55d309893cef">
+<img width="400" alt="로그인x" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/8285bc25-304e-468e-97dd-d9e3d8055498">
+
 </div>
 </details> 
 
