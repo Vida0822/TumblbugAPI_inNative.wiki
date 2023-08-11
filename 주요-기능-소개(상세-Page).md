@@ -586,7 +586,9 @@ public ArrayList<ItemSet> selectByGiftCd(Connection conn,String gift_cd) throws 
 <summary>Image</summary>
 <div markdown="1">
 
+<br>
 
+<img width="800" alt="상세보기" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/63423e4c-dd32-4034-b716-04453e48f9d0">
 
 
 </div>
@@ -659,8 +661,14 @@ function dotSlide(value) {
 
 ### 📷 View
 
+<details>
+<summary>Image</summary>
+<div markdown="1">
 
-
+<br>
+<img width="282" alt="이미지 슬라이드" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/286503ac-9d0e-4020-af29-041d1948eea3">
+</div>
+</details>
 
 <hr>
 
@@ -759,6 +767,19 @@ document.addEventListener("DOMContentLoaded", function() {
 
 ### 📷 View
 
+<details>
+<summary>Image</summary>
+<div markdown="1">
+
+<br>
+<img width="406" alt="네비게이션바1" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/0a082031-5a0f-48f1-8823-7a986aacb2d9">
+<img width="455" alt="네비게이션바2" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/b2b6ef6b-0bcd-473f-8148-453bed9f5119">
+
+
+</div>
+</details>
+
+
 <hr>
 
 
@@ -840,6 +861,17 @@ $(function() {
 </details>
 
 ### 📷 View
+
+
+<details>
+<summary>Image</summary>
+<div markdown="1">
+<br>
+
+<img width="204" alt="선물선택1" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/20391fcf-f58a-4800-8f28-9c8b210482a1">
+<img width="226" alt="선물선택2" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/e12265b9-e396-455e-a88a-aa2f266f06f4">
+</div>
+</details>
 
 <hr>
 
