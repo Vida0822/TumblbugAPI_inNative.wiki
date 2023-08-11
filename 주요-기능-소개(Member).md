@@ -167,8 +167,8 @@ throws Exception {
 </details> 
 
 <hr>
-### ✔️프로필 메뉴 
 
+### ✔️ 프로필 메뉴 
 ### 💻 code
 
 <details>
