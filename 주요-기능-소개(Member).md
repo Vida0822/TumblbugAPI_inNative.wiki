@@ -488,8 +488,12 @@ public String modifyProfile(Connection conn, String pname, String parameter, Str
 
 
 ### 📷 View
+<details>
+<summary>Image</summary>
+<div markdown="1">
 
-
+<br>
+<img width="700" alt="프로필편집" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/b000245c-1898-4b34-af31-fab2b2b28f69">
 
 </div>
 </details> 
@@ -560,7 +564,11 @@ $(function() {
 
 ### 📷 View
 
+<details>
+<summary>Image</summary>
+<div markdown="1">
 
+<br>
 
 </div>
 </details> 
@@ -693,7 +701,13 @@ public boolean checkImageType(File file) {
 
 ### 📷 View
 
+<details>
+<summary>Image</summary>
+<div markdown="1">
 
+<br>
+
+<img width="700" alt="사진업로드" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/17034792-8e1a-4a26-87a2-3c71b808c639">
 
 </div>
 </details> 
@@ -806,7 +820,12 @@ public String followModify(Connection conn, String pname, String following, Stri
 
 ### 📷 View
 
+<details>
+<summary>Image</summary>
+<div markdown="1">
 
+<br>
+<img width="642" alt="팔로우" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/0292c709-9ef7-44a0-93b1-41f23ed9d408">
 
 </div>
 </details> 
