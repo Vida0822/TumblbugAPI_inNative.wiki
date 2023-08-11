@@ -123,6 +123,10 @@ public Member selectById(Connection conn, String email) throws SQLException {
 <details>
 <summary>Image</summary>
 <div markdown="1">
+
+<br>
+<img width="800" alt="로그인" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/bed59692-b675-447a-801b-18ab2d915928">
+
 </div>
 </details> 
 
