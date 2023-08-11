@@ -517,8 +517,8 @@ public void delete(Connection conn, String email) throws SQLException {
 <details>
 <summary>Image</summary>
 <div markdown="1">
-</div>
-</details> 
+<br>
+<img width="601" alt="회원탈퇴" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/0de8eec2-6e04-4320-b4df-6399aadbfae4">
 
 </div>
 </details> 
