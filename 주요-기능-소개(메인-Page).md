@@ -177,18 +177,6 @@ public int SumByProCd(Connection conn, String pro_cd) throws SQLException {
 
 
 
-### 📷 View
-
-<details>
-<summary>Image</summary>
-<div markdown="1">
-<br>
-<img width="800" alt="목록보기" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/8101bc3c-81cd-4057-819f-91943258bf39">
-
-</div>
-</details> 
-
-
 <details>
 <summary>main.jsp</summary>
 <div markdown="1">   
@@ -236,6 +224,18 @@ public int SumByProCd(Connection conn, String pro_cd) throws SQLException {
 	</div>
 </c:forEach>
 ```
+
+</div>
+</details> 
+
+
+### 📷 View
+
+<details>
+<summary>Image</summary>
+<div markdown="1">
+<br>
+<img width="800" alt="목록보기" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/8101bc3c-81cd-4057-819f-91943258bf39">
 
 </div>
 </details> 
