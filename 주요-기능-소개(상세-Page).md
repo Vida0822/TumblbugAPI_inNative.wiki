@@ -793,8 +793,11 @@ document.addEventListener("DOMContentLoaded", function() {
 
 ### ✔️ 선물 선택
 
-* 이 네비게이션 바는 스크롤 위치에 상관없이 화면 상단에 고정
-* 클릭된 버튼엔 active 클래스를 활용해 css 효과 적용 
+* 목록으로 출력되는 각 선물 카드는 두개의 섹션으로 나뉨 
+* section 1 : 선물 및 아이템 정보 / section 2: 추가 후원금 입력란 및 후원버튼 
+* section 1 클릭시 section 2로 슬라이드 전환 
+* 추가 후원금은 버튼 또는 텍스트 작성으로 입력하며 해당 추가 후원금은 즉각적으로 결제금액에 반영됨
+
 
 ### 💻 code
 
