@@ -305,9 +305,9 @@ throws Exception {
 <br>
 <br>
 
-# 📌 MyPage(회원 정보 수정)
+# 📌 프로필 편집
 
-### ✔️ 프로필 편집 
+### ✔️ 기본정보 편집 
 
 
 ### 💻 code
@@ -551,84 +551,10 @@ public String modifyProfile(Connection conn, String pname, String parameter, Str
 </div>
 </details> 
 
-<hr>
-
-### ✔️ 편집창 띄우기 
-
-
-### 💻 code
-
-<details>
-<summary>notificationForm.jsp</summary>
-<div markdown="1">
-
-```jsp
-<script type="text/javascript">
-$(function() {
-	$("#liked2").hide();
-	$("#liked3").show();
-	$("#liked4").hide();
-	$("#liked5").hide();
-
-    if ( ${ authUser.m_liked == 1 } ) {
-		$("#checkmark4").show();
-		$("input[name=m_liked]").prop("checked", true);
-		$(".liked").hide();
-		$("#liked3").show();
-	} else {
-		$("#checkmark4").hide();
-		$("input[name=m_liked]").prop("checked", false);
-		$(".liked").show();
-		$("#liked3").hide();
-	}						
-	
-    $("#liked").on("click", function() {
-		$(".liked").hide();
-		$("#liked").hide();
-		$("#liked2").show();
-		$("#liked3").hide();
-		$("#liked4").show();
-		$("#liked5").show();
-	});
-		
-	$("#liked2").on("click", function() {
-		$(".liked").show();
-		$("#liked").show();
-		$("#liked2").hide();
-		$("#liked4").hide();
-		$("#liked5").hide();
-							
-		if ( ${ authUser.m_liked == 1 } ) {
-			$("#liked3").show();
-			$(".liked").hide();
-		} else {
-			$("#liked3").hide();
-			$(".liked").show();
-		}
-    }
-});
-</script>
-```
-
-</div>
-</details> 
-
-
-
-### 📷 View
-
-<details>
-<summary>Image</summary>
-<div markdown="1">
-
-<br>
-
-</div>
-</details> 
 
 <hr>
 
-### ✔️ 사진 업로드  
+### ✔️ 프로필 사진 업로드  
 
 
 ### 💻 code
@@ -885,6 +811,6 @@ public String followModify(Connection conn, String pname, String following, Stri
 
 <hr>
 
-
+# 📌 알림 설정 변경
 
 
