@@ -129,10 +129,52 @@ public Member selectById(Connection conn, String email) throws SQLException {
 
 </div>
 </details> 
+<hr>
+
+### ✔️ 로그인 필터 
+
+* 로그인을 하지않고 '프로젝트 올리기, 후원하기' 시도시 로그인 페이지로 이동시키는 필터 설정  
+* 로그인 성공 시 원래 가려던 페이지로 리다이렉트 
+
+### 💻 code
+
+<details>
+<summary> web.xml </summary>
+<div markdown="1">
+
+
+```xml
+<filter>
+    <filter-name>LoginCheckFilter</filter-name>
+    <filter-class>filter.LoginCheckFilter</filter-class>
+</filter>
+<filter-mapping>
+    <filter-name>LoginCheckFilter</filter-name>
+    <url-pattern>/makeProject.do</url-pattern>
+    <url-pattern>/pay.do</url-pattern>
+</filter-mapping>
+```
+
+</div>
+</details> 
 
 
 
+### 📷 View
 
+<details>
+<summary>Image</summary>
+<div markdown="1">
+
+<img width="500" alt="로그인필터1" src="https://github.com/Vida0822/Tumblbug_Spring-Security-Project/assets/132312673/8ddd742c-2ddd-4a89-a125-5e0c41e8b9fc">
+
+<img width="500" alt="로그인필터2" src="https://github.com/Vida0822/Tumblbug_Spring-Security-Project/assets/132312673/a63de595-4255-4355-ba0e-4e2fa560920d">
+
+
+
+<br>
+</div>
+</details> 
 <hr>
 
 
