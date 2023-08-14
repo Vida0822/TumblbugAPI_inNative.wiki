@@ -305,16 +305,30 @@ throws Exception {
 <br>
 <br>
 
+
+
+<hr>
+<br>
+<br>
+
+
 # 📌 프로필 편집
 
-### ✔️ 기본정보 편집 
+### ✔️ 회원정보 편집 
 
+* 회원정보 편집은 '프로필, 계정, 결제수단, 배송지, 알림 설정', 총 5개의 섹션으로 나뉘며, 각각의 정보를 비동기적(Ajax)으로 처리한다. 
+* 프로필 탭에선 '이름, 사진, 사용자 url, 소개, 아이디어스 주소, 프라이버시 여부' 등을 설정할 수 있다. 
+* 계정 탭에선 '이메일, 비밀번호, 연락처, 연동할 계정' 등을 수정할 수 있으며, 회원 탈퇴 할 수 있다 . 
+* 알림 설정 탭에선 '메세지, 프로젝트 업데이트글 알림, 알림신청 프로젝트, 좋아한 프로젝트, 팔로우, 마케팅 메일', 각 알림 조건별 수신 여부를 선택할 수 있다. 
+* 모든 탭의 각 설정 조건을 searchCondition으로 받아 하나의 Controller에서 처리한다. 
+* 넘어온 Parameter가 8(비밀번호 변경)이면 '현재 비밀번호, 바꿀 비밀번호, 확인 비밀번호'를 입력받아 ChangePassword() 를 호출하며, 그 외 정보 수정시 modifyProfile()를 호출한다. 
 
 ### 💻 code
 
 <details>
 <summary>profileForm.jsp</summary>
 <div markdown="1">
+
 
 ```jsp
 <script type="text/javascript">
@@ -324,7 +338,7 @@ $(function() {
 		var params = "pname=4&param=" + $("input[name=idus_url]").val();
 	
         $.ajax({
-		       	url: "/tumblbug/settings/settingsProfileSave.ajax" , 
+		       	url: "/tumblbug/settings/settingsProfileSave.ajax", 
 		      	dataType: "json",
 		       	data: params,
 		       	type: "GET",
@@ -359,6 +373,7 @@ $(function() {
 <details>
 <summary>SettingsProfileModifyHandler.java</summary>
 <div markdown="1">
+
 
  ```java
 @Override
@@ -403,6 +418,7 @@ public String process(HttpServletRequest req, HttpServletResponse res) throws Ex
 <details>
 <summary>ModifyProfileService.java</summary>
 <div markdown="1">
+
 
 ```java
 public String updateProfile(String pname, String parameter, String email) {
@@ -465,6 +481,7 @@ public String ChangePassword(String pname, String originalPW, String currentPW, 
 <details>
 <summary>MemberDAO.java</summary>
 <div markdown="1">
+
 
 ```java
 // update (계정 정보 수정) 	
@@ -541,12 +558,14 @@ public String modifyProfile(Connection conn, String pname, String parameter, Str
 
 
 ### 📷 View
+
 <details>
 <summary>Image</summary>
 <div markdown="1">
 
+
 <br>
-<img width="700" alt="프로필편집" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/b000245c-1898-4b34-af31-fab2b2b28f69">
+<img width="600" alt="프로필편집" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/b000245c-1898-4b34-af31-fab2b2b28f69">
 
 </div>
 </details> 
@@ -556,12 +575,17 @@ public String modifyProfile(Connection conn, String pname, String parameter, Str
 
 ### ✔️ 프로필 사진 업로드  
 
+* 멀티파트 요청을 받아서 업로드할 파일들의 정보를 수집하고, 해당 정보를 리스트에 추가한다.
+* 현재 날짜를 기반으로 폴더 경로를 생성해, 업로드된 파일들을 저장한다. 
+* 이미지 파일일 경우에는 썸네일을 생성하여 저장한다.
+* 업로드된 파일들의 정보를 JSON 배열 형태로 변환하여 응답한다.
 
 ### 💻 code
 
 <details>
 <summary>ProfilePictureHandler.java</summary>
 <div markdown="1">
+
 
  ```java
 @MultipartConfig(
@@ -684,9 +708,10 @@ public boolean checkImageType(File file) {
 <summary>Image</summary>
 <div markdown="1">
 
+
 <br>
 
-<img width="700" alt="사진업로드" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/17034792-8e1a-4a26-87a2-3c71b808c639">
+<img width="600" alt="사진업로드" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/17034792-8e1a-4a26-87a2-3c71b808c639">
 
 </div>
 </details> 
@@ -695,11 +720,16 @@ public boolean checkImageType(File file) {
 
 ### ✔️ 팔로우  
 
+* 회원은 다른 회원을 팔로우, 팔로우 취소 할 수 있으며, 해당 과정은 비동기적(Ajax)으로 처리된다. 
+* 팔로우 등록 시 pname을 1로, 취소시 2로 설정해 매개변수로 넘겨준다. 
+* 팔로워, 팔로잉 정보를 함께 팔로우 테이블에 삽입한다. 
+
 ### 💻 code
 
 <details>
 <summary>FollowAjaxHandler.java</summary>
 <div markdown="1">
+
 
  ```java
 @Override
@@ -727,6 +757,7 @@ public String process(HttpServletRequest req, HttpServletResponse res) throws Ex
 <details>
 <summary>FollowService.java</summary>
 <div markdown="1">
+
 
  ```java
 public String followUpdate(String pname, String following, String follower) {
@@ -757,6 +788,7 @@ public String followUpdate(String pname, String following, String follower) {
 <details>
 <summary>FollowDAO.java</summary>
 <div markdown="1">
+
 
  ```java
 public String followModify(Connection conn, String pname, String following, String follower) throws SQLException {
@@ -803,14 +835,14 @@ public String followModify(Connection conn, String pname, String following, Stri
 <summary>Image</summary>
 <div markdown="1">
 
+
 <br>
-<img width="642" alt="팔로우" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/0292c709-9ef7-44a0-93b1-41f23ed9d408">
+<img width="600" alt="팔로우" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/0292c709-9ef7-44a0-93b1-41f23ed9d408">
 
 </div>
 </details> 
 
 <hr>
 
-# 📌 알림 설정 변경
 
 
