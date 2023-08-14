@@ -796,6 +796,7 @@ document.addEventListener("DOMContentLoaded", function() {
 * 목록으로 출력되는 각 선물 카드는 두개의 섹션으로 나뉨 
 * section 1 : 선물 및 아이템 정보 / section 2: 추가 후원금 입력란 및 후원버튼 
 * section 1 클릭시 section 2로 슬라이드 전환 
+* 옵션이 있는 아이템은 토글 드롭다운으로 출력하며 반드시 선택받는다. 
 * 추가 후원금은 버튼 또는 텍스트 작성으로 입력하며 해당 추가 후원금은 즉각적으로 결제금액에 반영됨
 
 
