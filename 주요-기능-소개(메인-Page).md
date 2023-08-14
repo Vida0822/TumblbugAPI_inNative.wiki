@@ -713,11 +713,11 @@ public ArrayList<Project> selectList(Connection conn, int searchCondition, Strin
 		<div>발견된 프로젝트가 없습니다.</div>
 	</c:otherwise>
 </c:choose>
-<div class="GaGeBaR sTaTuS${status.count}"></div>																													$(".sTaTuS${status.count}").css("width","${projectCard.ach_rate}%")
 
-<script>																					$(".sTaTuS${status.count}")
-                                   .css("width","${projectCard.ach_rate}%")
-						</script>
+
+<script>
+$(".sTaTuS${status.count}").css("width","${projectCard.ach_rate}%")
+</script>
 ```
 
 </div>
