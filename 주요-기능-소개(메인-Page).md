@@ -252,7 +252,7 @@ public int SumByProCd(Connection conn, String pro_cd) throws SQLException {
 
 * 메인 페이지 헤더에 카테고리 드롭다운 토글로 구현 
 * 각 카테고리 클릭시 해당 카테고리에 속한 프로젝트 목록조회 
-* 검색 페이지에선 슬라이드 형테로 버튼 구현
+* 검색 페이지에선 슬라이드 형테로 버튼 추가 구현
 
 ### 💻 code
 
