@@ -413,6 +413,13 @@ $(function(){
 
 # 📌 회원탈퇴
 
+* 회원탈퇴 요청 시 세션에 등록된 회원 객체의 '이메일, 비밀번호'을 받아 회원탈퇴에 필요한 정보를 정리해둔 LeaveRequest객체 생성
+
+* 해당 이메일로 조회되는 회원정보 삭제 
+
+* 회원탈퇴 성공시 메인페이지로 이동
+
+
 ### ✔️ 계정 삭제 
 
 ### 💻 code
@@ -422,36 +429,36 @@ $(function(){
 <div markdown="1">
 
 ```java
-	private String processSubmit(HttpServletRequest req, HttpServletResponse res) throws IOException {
-		Member member = (Member)req.getSession().getAttribute("authUser");
-		String email = member.getM_email();
-		String password = req.getParameter("password");
+private String processSubmit(HttpServletRequest req, HttpServletResponse res) throws IOException {
+	Member member = (Member)req.getSession().getAttribute("authUser");
+	String email = member.getM_email();
+	String password = req.getParameter("password");
 
-		LeaveRequest leaveReq = new LeaveRequest(email, password);
+	LeaveRequest leaveReq = new LeaveRequest(email, password);
 		
-		Map<String, Boolean> errors = new HashMap<>();
-		req.setAttribute("errors", errors); 
+	Map<String, Boolean> errors = new HashMap<>();
+	req.setAttribute("errors", errors); 
 		
-		leaveReq.validate(errors);
+	leaveReq.validate(errors);
 		
-		if (!errors.isEmpty()) {
-			return FORM_VIEW;
-		} //if 
+	if (!errors.isEmpty()) {
+		return FORM_VIEW;
+	} //if 
 		
-		// 회원탈퇴 처리 - DB 
-		try {
-			leaveService.leave(leaveReq);
+	// 회원탈퇴 처리 - DB 
+	try {
+		leaveService.leave(leaveReq);
 			
-			HttpSession session = req.getSession(false);
-			if (session != null) {
-				session.invalidate();
-			}
-			res.sendRedirect(req.getContextPath() + "/index.jsp?delete=success"); // 아예 메인으로, 로그인 창이 아니라
-			return null;			
-		} catch (EmailPasswordNotMatchedException e) {
-			return FORM_VIEW;
+		HttpSession session = req.getSession(false);
+		if (session != null) {
+			session.invalidate();
 		}
+		res.sendRedirect(req.getContextPath() + "/index.jsp?delete=success"); // 아예 메인으로, 로그인 창이 아니라
+		return null;			
+	} catch (EmailPasswordNotMatchedException e) {
+		return FORM_VIEW;
 	}
+}
 ```
 
 </div>
