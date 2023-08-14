@@ -239,7 +239,7 @@ public int SumByProCd(Connection conn, String pro_cd) throws SQLException {
 <summary>Image</summary>
 <div markdown="1">
 <br>
-<img width="800" alt="목록보기" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/8101bc3c-81cd-4057-819f-91943258bf39">
+<img width="600" alt="목록보기" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/8101bc3c-81cd-4057-819f-91943258bf39">
 
 </div>
 </details> 
@@ -626,7 +626,7 @@ public ArrayList<Project> selectList(Connection conn, int searchCondition, Strin
 <div markdown="1">
 
 <br>
-<img width="800" alt="검색하기" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/d777c503-a275-454d-a57f-a5d78da2aa20">
+<img width="600" alt="검색하기" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/d777c503-a275-454d-a57f-a5d78da2aa20">
 
 </div>
 </details> 
@@ -744,7 +744,7 @@ public ArrayList<Project> selectList(Connection conn, int searchCondition, Strin
 <div markdown="1">
 
 <br>
-<img width="800" alt="달성률바" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/24702f76-6779-446a-934e-58c7c8584696">
+<img width="600" alt="달성률바" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/24702f76-6779-446a-934e-58c7c8584696">
 
 </div>
 </details> 
