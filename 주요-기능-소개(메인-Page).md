@@ -697,9 +697,7 @@ public ArrayList<Project> selectList(Connection conn, int searchCondition, Strin
 								오늘마감
 							</c:otherwise>
 						</c:choose>
-						<div class="GaGeBaR sTaTuS${status.count}"></div>										<script>																					$(".sTaTuS${status.count}")
-                                   .css("width","${projectCard.ach_rate}%")
-						</script>
+						<div class="GaGeBaR sTaTuS${status.count}"></div>										
 					</c:when>
 					<c:otherwise>
 						<p>0명 알림신청 중</p>
@@ -715,8 +713,11 @@ public ArrayList<Project> selectList(Connection conn, int searchCondition, Strin
 		<div>발견된 프로젝트가 없습니다.</div>
 	</c:otherwise>
 </c:choose>
-<div class="GaGeBaR sTaTuS${status.count}"></div>										<script>																					$(".sTaTuS${status.count}").css("width","${projectCard.ach_rate}%")
-</script>
+<div class="GaGeBaR sTaTuS${status.count}"></div>																													$(".sTaTuS${status.count}").css("width","${projectCard.ach_rate}%")
+
+<script>																					$(".sTaTuS${status.count}")
+                                   .css("width","${projectCard.ach_rate}%")
+						</script>
 ```
 
 </div>
