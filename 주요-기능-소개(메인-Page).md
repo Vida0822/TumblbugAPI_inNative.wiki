@@ -630,7 +630,16 @@ public ArrayList<Project> selectList(Connection conn, int searchCondition, Strin
 
 </div>
 </details> 
+<hr>
 
+
+
+### ✔️ 달성률 바 
+
+* 100%를 기준으로 해당 프로젝트의 달셩률로 막대바를 채움 
+* 달성률 만큼 막대바 안의 색칠 부분의 width 속성 설정
+
+### 💻 code
 
 <details>
 <summary>search.jsp</summary>
@@ -706,28 +715,6 @@ public ArrayList<Project> selectList(Connection conn, int searchCondition, Strin
 		<div>발견된 프로젝트가 없습니다.</div>
 	</c:otherwise>
 </c:choose>
-```
-
-</div>
-</details> 
-
-<hr>
-
-
-
-### ✔️ 달성률 바 
-
-* 100%를 기준으로 해당 프로젝트의 달셩률로 막대바를 채움 
-* 달성률 만큼 막대바 안의 색칠 부분의 width 속성 설정
-
-### 💻 code
-
-<details>
-<summary>search.jsp</summary>
-<div markdown="1">   
-
-
-```jsp
 <div class="GaGeBaR sTaTuS${status.count}"></div>										<script>																					$(".sTaTuS${status.count}").css("width","${projectCard.ach_rate}%")
 </script>
 ```
