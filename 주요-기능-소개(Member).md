@@ -6,6 +6,12 @@
 
 ### ✔️ 로그인 
 
+* 회원가입 요청 시 매개변수로 넘어온 '이메일, 비밀번호'로 회원 정보 조회
+* 조회되는 계정이 없으면 LoginFailException 을 발생시켜 로그인 페이지로 리다이렉트 => 알림창을 띄운다. 
+* 비밀번호가 매치하지 않으면 pwFailException 을 발생시켜 로그인 페이지로 리다이렉트 => 알림창을 띄운다. 
+* 로그인 성공시 기본적으로 메인페이지로 이동하되 원래 가려던 페이지가 있다면 해당 페이지로 리다이렉트 
+
+
   </br></br>
 
 ### 💻 code
@@ -180,7 +186,7 @@ public Member selectById(Connection conn, String email) throws SQLException {
 
 ### ✔️ 로그아웃 
 
-
+* 로그아웃 버튼 클릭시 세션을 초기화한다. 
 
 ### 💻 code
 
@@ -210,13 +216,18 @@ throws Exception {
 <summary>Image</summary>
 <div markdown="1">
 <br>
-<img width="317" alt="로그아웃" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/687046b5-ed23-4a83-9fef-e1b9cfb7e895">
+<img width="300" alt="로그아웃" src="https://github.com/Vida0822/Tumblbug_JSP_Project/assets/132312673/687046b5-ed23-4a83-9fef-e1b9cfb7e895">
 </div>
 </details> 
 
 <hr>
 
-### ✔️ 프로필 메뉴 
+### ✔️ Session 유무에 따라 프로필 메뉴 변경
+
+* <u:isNotLogin> 태그를 활용해 로그인 이전에는 헤더에 로그인 / 회원 가입을 보여준다. 
+* <u:isLogin>로그인을 했을 때는 프로필 정보를 수정할 수 있는 프로필 메뉴 버튼을 띄운다.  
+
+
 ### 💻 code
 
 <details>
