@@ -240,7 +240,7 @@ throws Exception {
 	<!--  로그인이 되어있다면 아래 코딩 실행 -->
 	<div class="style__UserButtonWrapper-zxsodr-9 idLbRv">
 		<div class="style__UserButton-zxsodr-10 csOHNF" id="memberMenu">
-            <div class="style__UserText-zxsodr-11 fXtfpK">탁인혁</div>
+            <div class="style__UserText-zxsodr-11 fXtfpK">${ authUser.m_name }</div>
 		</div>
 	<!-- 회원메뉴 -->
 	<div class="SNB__Wrapper-wpjnaw-1 VIJCO">
@@ -253,19 +253,6 @@ throws Exception {
 			<div class="SNB__MenuItemDivider-wpjnaw-4 Tzsws"></div>
 			<div class="SNB__MenuItem-wpjnaw-3 fBfUv">알림</div>
 			<div class="SNB__MenuItem-wpjnaw-3 fBfUv">메시지</div>
-			<div class="SNB__BannerWrapper-wpjnaw-5 ebmLdF">
-				<div class="SNB__KakaoBanner-wpjnaw-6 kbsNhP">
-					<span>플친 추가하고 <br>프로젝트 추천받기</span>
-				</div>
-			</div>
-			<div class="SNB__BannerWrapper-wpjnaw-5 ebmLdF">
-				<div class="SNB__KakaoBannerBlack-wpjnaw-8 jYKuvz">
-					<div class="SNB__KakaoIconWrapperBlack-wpjnaw-9 imTRe">
-						<image id="image0_2786_249340" width="986" height="600"
-					</div>
-					<span>창작자 전용 플친! <br>펀딩 성공 꿀팁 받기</span>
-				</div>
-			</div>
 			<div class="SNB__MenuItem-wpjnaw-3 fBfUv">내가 만든 프로젝트</div>
 			<div class="SNB__MenuItem-wpjnaw-3 fBfUv" id="settinggo">설정</div>
 			<div class="SNB__MenuItem-wpjnaw-3 fBfUv" id="logoutgo">로그아웃</div>
