@@ -122,6 +122,30 @@ public Member selectById(Connection conn, String email) throws SQLException {
 </div>
 </details> 
 
+<details>
+<summary>loginForm.jsp</summary>
+<div markdown="1">
+
+```jsp
+<c:if test="${  errors.idOrPwNotMatch  }">
+	<script>
+	$("#email2").text("아이디가 존재하지 않습니다.").css('color', 'red');
+	$("#email2").addClass("bNLAzX");
+	$("#email2").removeClass("dXKaPI");
+	</script>
+</c:if>
+
+<c:if test="${errors.pw}">
+	<script>
+	$("#pw2").text("패스워드가 맞지 않습니다.").css('color', 'red');
+	$("#pw2").addClass("bNLAzX");
+	$("#pw2").removeClass("dXKaPI");
+	</script>
+</c:if>
+```
+
+</div>
+</details> 
 
 
 ### 📷 View
